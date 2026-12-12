@@ -6,13 +6,43 @@
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
     { "type": "wokwi-ssd1306", "id": "oled", "top": -130, "left": 340, "attrs": {} },
     { "type": "wokwi-ds1307", "id": "rtc", "top": 30, "left": 340, "attrs": {} },
-    { "type": "wokwi-led", "id": "led_disp", "top": 210, "left": 130, "attrs": { "color": "blue" } },
+    {
+      "type": "wokwi-led",
+      "id": "led_disp",
+      "top": 210,
+      "left": 130,
+      "attrs": { "color": "blue" }
+    },
     { "type": "wokwi-led", "id": "led_vib", "top": 210, "left": 200, "attrs": { "color": "red" } },
-    { "type": "wokwi-pushbutton", "id": "btn_touch", "top": 120, "left": 270, "attrs": { "color": "green" } },
-    { "type": "wokwi-pushbutton", "id": "btn_error", "top": 170, "left": 270, "attrs": { "color": "yellow" } },
-    { "type": "wokwi-potentiometer", "id": "pot_bat", "top": 220, "left": 340, "attrs": { "value": "654" } },
-    { "type": "wokwi-potentiometer", "id": "pot_imu", "top": 219.5, "left": 431.8, "attrs": { "value": "0" } },
-    { "type": "chip-max30102", "id": "ppg", "top": 0, "left": 560, "attrs": {} }
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_touch",
+      "top": 120,
+      "left": 270,
+      "attrs": { "color": "green", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_error",
+      "top": 170,
+      "left": 270,
+      "attrs": { "color": "yellow", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_bat",
+      "top": 220,
+      "left": 340,
+      "attrs": { "value": "654" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_imu",
+      "top": 219.5,
+      "left": 431.8,
+      "attrs": { "value": "0" }
+    },
+    { "type": "chip-max30102", "id": "ppg", "top": -27.78, "left": 561.6, "attrs": {} }
   ],
   "connections": [
     [ "oled:VCC", "esp:3V3", "green", [] ],
@@ -45,9 +75,6 @@
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ]
   ],
-  "dependencies": {},
-  "serialMonitor": {
-    "display": "always",
-    "newline": "lf"
-  }
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
 }
