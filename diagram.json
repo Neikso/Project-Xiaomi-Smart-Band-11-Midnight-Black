@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Kalanutov M.A.",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ssd1306", "id": "oled", "top": -130, "left": 340, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": 30, "left": 340, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_disp", "top": 210, "left": 130, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "led_vib", "top": 210, "left": 200, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "btn_touch", "top": 120, "left": 270, "attrs": { "color": "green" } },
+    { "type": "wokwi-pushbutton", "id": "btn_error", "top": 170, "left": 270, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-potentiometer", "id": "pot_bat", "top": 220, "left": 340, "attrs": { "value": "654" } },
+    { "type": "wokwi-potentiometer", "id": "pot_imu", "top": 219.5, "left": 431.8, "attrs": { "value": "0" } },
+    { "type": "chip-max30102", "id": "ppg", "top": 0, "left": 560, "attrs": {} }
+  ],
+  "connections": [
+    [ "oled:VCC", "esp:3V3", "green", [] ],
+    [ "oled:GND", "esp:GND.1", "black", [] ],
+    [ "oled:SCL", "esp:D22", "blue", [] ],
+    [ "oled:SDA", "esp:D21", "blue", [] ],
+    [ "rtc:VCC", "esp:3V3", "red", [] ],
+    [ "rtc:GND", "esp:GND.1", "black", [] ],
+    [ "rtc:SCL", "esp:D22", "blue", [] ],
+    [ "rtc:SDA", "esp:D21", "blue", [] ],
+    [ "led_disp:A", "esp:D13", "green", [] ],
+    [ "led_disp:C", "esp:GND.2", "black", [] ],
+    [ "led_vib:A", "esp:D14", "orange", [] ],
+    [ "led_vib:C", "esp:GND.2", "black", [] ],
+    [ "btn_touch:1.l", "esp:D27", "purple", [] ],
+    [ "btn_touch:2.l", "esp:GND.1", "black", [] ],
+    [ "btn_error:1.l", "esp:D25", "yellow", [] ],
+    [ "btn_error:2.l", "esp:GND.1", "black", [] ],
+    [ "pot_bat:VCC", "esp:3V3", "red", [] ],
+    [ "pot_bat:GND", "esp:GND.1", "black", [] ],
+    [ "pot_bat:SIG", "esp:D34", "yellow", [] ],
+    [ "pot_imu:VCC", "esp:3V3", "red", [] ],
+    [ "pot_imu:GND", "esp:GND.1", "black", [] ],
+    [ "pot_imu:SIG", "esp:D35", "purple", [] ],
+    [ "ppg:VCC", "esp:3V3", "red", [] ],
+    [ "ppg:GND", "esp:GND.1", "black", [] ],
+    [ "ppg:SDA", "esp:D21", "blue", [] ],
+    [ "ppg:SCL", "esp:D22", "blue", [] ],
+    [ "ppg:INT", "esp:D32", "purple", [] ],
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+  ],
+  "dependencies": {},
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
