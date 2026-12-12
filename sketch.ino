@@ -49,7 +49,7 @@ const unsigned long BATTERY_CHECK_INTERVAL_MS = 5000;
 // ---------- Wokwi ----------
 #define WOKWI_DEMO 1
 
-// ---------- Состояния ошибок (ПР7) ----------
+// ---------- Состояния ошибок ----------
 enum ErrorState { ERR_NONE = 0, ERR_PPG, ERR_IMU, ERR_TOUCH, ERR_COUNT };
 ErrorState currentError = ERR_NONE;
 
@@ -317,7 +317,7 @@ void updateScreenTimeout() {
 }
 
 // =====================================================
-// Кнопка инъекции ошибок (ПР7)
+// Кнопка инъекции ошибок
 // =====================================================
 void handleErrorButton() {
   int bs = digitalRead(ERROR_BTN_PIN);
@@ -397,6 +397,13 @@ void updateDisplay(int hour) {
 // =====================================================
 void setup() {
   Serial.begin(115200);
+  delay(200);
+  Serial.println();
+  Serial.println("=== BOOT ===");
+  Serial.flush();
+
+  Wire.begin(I2C_SDA, I2C_SCL);
+  Serial.println("[I2C] OK");
   Wire.begin(I2C_SDA, I2C_SCL);
 
   ledcAttach(LED_PWM_PIN, LEDC_FREQ_HZ, LEDC_RES_BITS);
@@ -446,7 +453,17 @@ void loop() {
     Serial.printf("[TIME] hour=%d\n", hour);
     lastHour = hour;
   }
-
+static int lastDbgTouch = -1, lastDbgErr = -1;
+int curTouch = digitalRead(TOUCH_INT_PIN);
+int curErr   = digitalRead(ERROR_BTN_PIN);
+if (curTouch != lastDbgTouch) {
+  lastDbgTouch = curTouch;
+  Serial.printf("[DIAG] TOUCH pin -> %d\n", curTouch);
+}
+if (curErr != lastDbgErr) {
+  lastDbgErr = curErr;
+  Serial.printf("[DIAG] ERROR pin -> %d\n", curErr);
+}
   handleErrorButton();
   handleTouchInput();
   handleWristRaise();
@@ -463,6 +480,5 @@ void loop() {
     Serial.printf("[HB] t=%lus screen=%d bat=%.2fV HR=%d err=%d\n",
                   now / 1000, screenOn, lastVoltage, beatAvg, currentError);
   }
-
   delay(2);
 }
